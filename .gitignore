@@ -1,0 +1,20 @@
+# Database & Local Runtime Data
+*.db
+*.sqlite3
+donations.db
+
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.env
+
+# IDE & OS Specific
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

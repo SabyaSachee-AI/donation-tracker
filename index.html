@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chonkhula Etimkhana — Orphan Care & Welfare Trust | চনখোলা এতিমখানা</title>
+  <meta name="description" content="Official real-time donation portal for Chonkhula Etimkhana (Orphanage) in Bangladesh. Support orphan children with Zakat, Sadaqah, meals, and education anytime. চনখোলা এতিমখানায় যাকাত, সদকা ও সাধারণ অনুদান প্রদান করুন।">
+  
+  <!-- Google Fonts: Inter, Outfit & Hind Siliguri (Bangla) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons & Chart.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-hands-holding-child"></i>
+        </div>
+        <div class="brand-text">
+          <div class="brand-header-row">
+            <span class="brand-name">Chonkhula Etimkhana</span>
+            <span class="brand-bangla">চনখোলা এতিমখানা</span>
+          </div>
+          <span class="brand-tag">Orphan Welfare Trust • এতিম কল্যাণ ট্রাস্ট</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#campaign-overview" class="nav-link active">
+          <i class="fa-solid fa-chart-pie"></i> Overview <span class="nav-sub">সারসংক্ষেপ</span>
+        </a>
+        <a href="#analytics-section" class="nav-link">
+          <i class="fa-solid fa-chart-line"></i> Analytics <span class="nav-sub">বিশ্লেষণ</span>
+        </a>
+        <a href="#reports-section" class="nav-link">
+          <i class="fa-solid fa-file-invoice-dollar"></i> Live Ledger <span class="nav-sub">ক্যাশ খাতা</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="btn btn-primary glow-btn" id="openDonateModalNav">
+          <i class="fa-solid fa-heart"></i> Donate Now <span class="btn-sub">অনুদান দিন</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    
+    <!-- Hero Banner & Orphanage Care Section -->
+    <section class="hero-section" id="campaign-overview">
+      <div class="hero-card">
+        <div class="hero-body">
+          <div class="hero-text-content">
+            <span class="badge badge-emerald"><i class="fa-solid fa-hands-holding-child live-pulse"></i> Chonkhula Etimkhana • চনখোলা এতিমখানা</span>
+            <h1 class="hero-title">
+              Supporting Orphans with Shelter, Food, Education & Care
+              <span class="hero-title-bangla">এতিম শিশুদের খাদ্য, বাসস্থান, শিক্ষা ও সার্বিক সেবা</span>
+            </h1>
+            <p class="hero-subtitle">
+              Chonkhula Etimkhana provides 24/7 shelter, nutritious meals, clothing, Islamic & general education to orphan children in Bangladesh. Anyone can donate Sadaqah, Zakat, or general gifts anytime. 100% transparent.
+              <br><span class="hero-subtitle-bangla">চনখোলা এতিমখানা অবহেলিত এতিম শিশুদের ২৪ ঘণ্টা নিরাপদ আবাসন, পুষ্টিকর খাবার, পোশাক, ইসলামিক ও সাধারণ শিক্ষা প্রদান করে। আপনি যেকোনো সময় আপনার যাকাত, সদকা বা সাধারণ অনুদান প্রদান করতে পারেন।</span>
+            </p>
+            
+            <!-- Simplified Live Metrics Info Banner (No Target Goal or Progress Bar) -->
+            <div class="orphan-stats-banner">
+              <div class="stat-info-item">
+                <span class="stat-label">Total Raised / মোট অনুদান প্রাপ্তি</span>
+                <span class="stat-val"><strong id="totalRaisedHero">৳0</strong></span>
+              </div>
+              <div class="stat-info-divider"></div>
+              <div class="stat-info-item">
+                <span class="stat-label">Supporters / অনুদানকারী</span>
+                <span class="stat-val" id="donorCountHero"><i class="fa-solid fa-users"></i> 0 Donors</span>
+              </div>
+              <div class="stat-info-divider"></div>
+              <div class="stat-info-item">
+                <span class="stat-label">Status / অবস্থা</span>
+                <span class="stat-val text-emerald"><i class="fa-solid fa-heart"></i> Donate Anytime / যেকোনো সময় অনুদান দিন</span>
+              </div>
+            </div>
+
+            <div class="hero-cta-group">
+              <button class="btn btn-primary btn-lg glow-btn" id="openDonateModalHero">
+                <i class="fa-solid fa-hand-holding-dollar"></i> Donate Now / অনুদান দিন
+              </button>
+              <a href="#reports-section" class="btn btn-outline btn-lg">
+                <i class="fa-solid fa-list-check"></i> View Ledger / ক্যাশ খাতা
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media-wrapper">
+            <div class="hero-image-frame">
+              <img src="hero-banner.png" alt="Chonkhula Etimkhana Orphan Care Banner" class="hero-image">
+              <div class="hero-floating-card top-right-card">
+                <i class="fa-solid fa-shield-halved text-emerald"></i>
+                <div>
+                  <strong>Govt Registered</strong>
+                  <p>Reg: BD-ETM-7842 • অনুমোদিত</p>
+                </div>
+              </div>
+              <div class="hero-floating-card bottom-left-card">
+                <i class="fa-solid fa-hand-holding-heart text-amber"></i>
+                <div>
+                  <strong>Zakat & Sadaqah</strong>
+                  <p>যাকাত ও সদকা গ্রহণ যোগ্য</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Financial Summary KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon-box icon-emerald">
+          <i class="fa-solid fa-vault"></i>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-label">Total Amount Raised</span>
+          <h2 class="kpi-value" id="kpiTotalRaised">৳0</h2>
+          <span class="kpi-change text-emerald"><i class="fa-solid fa-arrow-trend-up"></i> Live Realtime</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon-box icon-blue">
+          <i class="fa-solid fa-handshake-angle"></i>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-label">Total Contributions</span>
+          <h2 class="kpi-value" id="kpiTotalCount">0</h2>
+          <span class="kpi-change text-blue"><i class="fa-solid fa-user-plus"></i> Verified Supporters</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon-box icon-purple">
+          <i class="fa-solid fa-chart-simple"></i>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-label">Average Donation</span>
+          <h2 class="kpi-value" id="kpiAvgDonation">৳0</h2>
+          <span class="kpi-change text-purple"><i class="fa-solid fa-calculator"></i> Per Transaction</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon-box icon-amber">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <div class="kpi-data">
+          <span class="kpi-label">Largest Single Gift</span>
+          <h2 class="kpi-value" id="kpiTopDonation">৳0</h2>
+          <span class="kpi-change text-amber" id="kpiTopDonorName">Anonymous Hero</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics & Graphical Reports -->
+    <section class="analytics-section" id="analytics-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Visual Insights & Impact</h2>
+          <p class="section-subtitle">Real-time breakdown of funding sources, orphan welfare funds, and payment gateways.</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <!-- Monthly Trend Line Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><i class="fa-solid fa-arrow-trend-up"></i> Contribution Trends</h3>
+            <span class="badge badge-subtle">Monthly Volume</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Fund Distribution Donut Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><i class="fa-solid fa-layer-group"></i> Fund Allocation</h3>
+            <span class="badge badge-subtle">By Intention</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="causeChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Payment Gateway Distribution Bar Chart -->
+        <div class="chart-card full-width-chart">
+          <div class="chart-card-header">
+            <h3><i class="fa-solid fa-credit-card"></i> Payment Gateway Usage</h3>
+            <span class="badge badge-subtle">bKash, Nagad, Rocket, Cards & Net Banking</span>
+          </div>
+          <div class="chart-container-sm">
+            <canvas id="gatewayChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Live Donation Ledger Section -->
+    <section class="reports-section" id="reports-section">
+      <div class="reports-card">
+        <div class="reports-card-header">
+          <div class="title-area">
+            <h2><i class="fa-solid fa-receipt"></i> Transparent Donation Ledger</h2>
+            <p>Every Taka accounted for. Search, filter, inspect receipts, or download full report.</p>
+          </div>
+          
+          <div class="header-action-buttons">
+            <button class="btn btn-secondary" id="exportCsvBtn" title="Export Ledger to CSV">
+              <i class="fa-solid fa-file-csv"></i> Export CSV
+            </button>
+            <button class="btn btn-outline-emerald" id="seedDataBtn" title="Reset/Reload Sample Data">
+              <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+            </button>
+            <button class="btn btn-primary glow-btn" id="openDonateModalLedger">
+              <i class="fa-solid fa-plus"></i> New Donation
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters & Search Toolbar -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search by donor name, email, or TXN ID..." class="form-control">
+          </div>
+
+          <div class="filter-group">
+            <select id="categoryFilter" class="form-control select-control">
+              <option value="ALL">All Donation Purposes</option>
+              <option value="Orphan Meal Fund">Orphan Meal & Food</option>
+              <option value="Zakat Fund">Zakat Fund</option>
+              <option value="Sadaqah Fund">Sadaqah Fund</option>
+              <option value="Education & Clothes">Education & Clothes</option>
+              <option value="General Welfare">General Orphan Care</option>
+            </select>
+
+            <select id="gatewayFilter" class="form-control select-control">
+              <option value="ALL">All Payment Gateways</option>
+              <option value="bKash">bKash (MFS)</option>
+              <option value="Nagad">Nagad (MFS)</option>
+              <option value="Rocket">Rocket (DBBL MFS)</option>
+              <option value="Visa / Mastercard">Visa / Mastercard / Nexus</option>
+              <option value="Net Banking">BD Net Banking / CellFin</option>
+            </select>
+
+            <select id="sortFilter" class="form-control select-control">
+              <option value="newest">Sort: Newest First</option>
+              <option value="oldest">Sort: Oldest First</option>
+              <option value="highest">Sort: Highest Amount</option>
+              <option value="lowest">Sort: Lowest Amount</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-responsive">
+          <table class="donation-table" id="donationTable">
+            <thead>
+              <tr>
+                <th>Txn ID</th>
+                <th>Donor Name</th>
+                <th>Donation Type</th>
+                <th>Amount</th>
+                <th>Payment Gateway</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+                <th class="text-right">Receipt</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Rendered Dynamically -->
+            </tbody>
+          </table>
+          <div id="noDataMessage" class="empty-state hidden">
+            <i class="fa-solid fa-folder-open empty-icon"></i>
+            <h3>No donations match your filter criteria</h3>
+            <p>Try clearing your search query or selecting "All Categories".</p>
+          </div>
+        </div>
+
+        <!-- Pagination & Table Footer -->
+        <div class="table-footer">
+          <div class="records-info" id="recordsInfo">
+            Showing 1-10 of 0 records
+          </div>
+          <div class="pagination-controls" id="paginationControls">
+            <!-- Rendered Dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <i class="fa-solid fa-hands-holding-child footer-logo"></i>
+        <span>Chonkhula Etimkhana Orphan Welfare Trust &copy; 2026</span>
+      </div>
+      <p class="footer-disclaimer">
+        Chonkhula Etimkhana Non-Profit Orphanage Donation Portal. Transparent ledger & payment processing demonstration built with HTML5, CSS3, and JavaScript.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: DONATION WIZARD & PAYMENT GATEWAY -->
+  <!-- ========================================== -->
+  <div class="modal-overlay hidden" id="donateModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="closeDonateModal">&times;</button>
+      
+      <!-- Wizard Progress Steps Header -->
+      <div class="wizard-header">
+        <div class="wizard-step-item active" id="stepIndicator1">
+          <span class="step-num">1</span>
+          <span class="step-label">Donation</span>
+        </div>
+        <div class="wizard-step-line"></div>
+        <div class="wizard-step-item" id="stepIndicator2">
+          <span class="step-num">2</span>
+          <span class="step-label">Payment</span>
+        </div>
+        <div class="wizard-step-line"></div>
+        <div class="wizard-step-item" id="stepIndicator3">
+          <span class="step-num">3</span>
+          <span class="step-label">Receipt</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: DONATION & DONOR DETAILS -->
+      <div class="wizard-step-content" id="wizardStep1">
+        <h2 class="modal-title"><i class="fa-solid fa-hands-holding-child text-emerald"></i> Donate to Chonkhula Etimkhana</h2>
+        <p class="modal-subtitle">Support orphan children with your Zakat, Sadaqah, or general donation.</p>
+
+        <form id="donorForm">
+          <!-- Preset Amount Selector with Currency Switcher -->
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <label class="form-label" style="margin-bottom: 0;">Select Donation Amount</label>
+              <div class="currency-selector" id="currencySelector">
+                <button type="button" class="currency-btn active" data-currency="BDT">BDT (৳)</button>
+                <button type="button" class="currency-btn" data-currency="USD">USD ($)</button>
+              </div>
+            </div>
+            <div class="amount-presets" id="amountPresetsContainer">
+              <button type="button" class="amount-btn" data-amount="500">৳500</button>
+              <button type="button" class="amount-btn active" data-amount="1000">৳1,000</button>
+              <button type="button" class="amount-btn" data-amount="2500">৳2,500</button>
+              <button type="button" class="amount-btn" data-amount="5000">৳5,000</button>
+              <button type="button" class="amount-btn" data-amount="10000">৳10,000</button>
+              <button type="button" class="amount-btn" id="customAmountBtn">Custom</button>
+            </div>
+            <div class="custom-amount-input-wrapper hidden" id="customAmountWrapper">
+              <span class="currency-symbol" id="currencySymbolPrefix">৳</span>
+              <input type="number" id="customAmountInput" class="form-control" placeholder="Enter custom amount" min="1" step="1">
+            </div>
+          </div>
+
+          <!-- Donation Purpose Selection -->
+          <div class="form-group">
+            <label class="form-label" for="causeSelect">Select Donation Purpose / অনুদানের উদ্দেশ্য</label>
+            <select id="causeSelect" class="form-control select-control" required>
+              <option value="Orphan Meal Fund">Orphan Meal & Food / এতিমদের খাবার তহবিল</option>
+              <option value="Zakat Fund">Zakat Fund / যাকাত তহবিল</option>
+              <option value="Sadaqah Fund">Sadaqah Fund / সদকা তহবিল</option>
+              <option value="Education & Clothes">Education & Clothes / শিক্ষা ও পোশাক সাহায্য</option>
+              <option value="General Welfare">General Orphan Care / সাধারণ এতিম কল্যাণ</option>
+            </select>
+          </div>
+          <!-- Donor Details -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="donorName">Full Name *</label>
+              <input type="text" id="donorName" class="form-control" placeholder="Tanvir Ahmed" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="donorEmail">Email Address *</label>
+              <input type="email" id="donorEmail" class="form-control" placeholder="tanvir@example.com" required>
+            </div>
+          </div>
+
+          <!-- Message & Anonymous check -->
+          <div class="form-group">
+            <label class="form-label" for="donorMessage">Personal Note / Encouragement (Optional)</label>
+            <input type="text" id="donorMessage" class="form-control" placeholder="Keep up the inspiring work!">
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="anonymousCheckbox">
+              <span class="checkmark"></span>
+              Make this donation anonymous on public leaderboards
+            </label>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary btn-block glow-btn" id="goToStep2Btn">
+              Proceed to Payment <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 2: PAYMENT GATEWAY INTERFACE (BANGLADESHI CHANNELS) -->
+      <div class="wizard-step-content hidden" id="wizardStep2">
+        <div class="gateway-header">
+          <div>
+            <h2 class="modal-title"><i class="fa-solid fa-lock text-emerald"></i> Bangladesh Payment Gateway</h2>
+            <p class="modal-subtitle">256-bit encrypted simulated transaction.</p>
+          </div>
+          <div class="payable-badge">
+            Total: <strong id="payableAmountDisplay">৳1,000</strong>
+          </div>
+        </div>
+
+        <!-- Payment Method Tabs -->
+        <div class="payment-tabs">
+          <button type="button" class="payment-tab active" data-tab="bkash">
+            <i class="fa-solid fa-mobile-screen-button text-bkash"></i> bKash
+          </button>
+          <button type="button" class="payment-tab" data-tab="nagad">
+            <i class="fa-solid fa-wallet text-nagad"></i> Nagad
+          </button>
+          <button type="button" class="payment-tab" data-tab="rocket">
+            <i class="fa-solid fa-rocket text-rocket"></i> Rocket
+          </button>
+          <button type="button" class="payment-tab" data-tab="card">
+            <i class="fa-solid fa-credit-card text-blue"></i> Visa / Master / Nexus
+          </button>
+          <button type="button" class="payment-tab" data-tab="netbanking">
+            <i class="fa-solid fa-building-columns text-purple"></i> BD Net Banking
+          </button>
+        </div>
+
+        <!-- Tab 1: bKash Direct Checkout -->
+        <div class="payment-tab-content" id="tabContentBkash">
+          <div class="mfs-checkout-card">
+            <div class="mfs-header-banner mfs-header-bkash">
+              <div>
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span>bKash Payment Gateway</span>
+              </div>
+              <small>Merchant: 01712-345678</small>
+            </div>
+            <p class="mfs-instruction-note">
+              Enter your bKash Account Number to initiate payment authorization. A 6-digit OTP will be simulated.
+            </p>
+
+            <form id="bkashPaymentForm">
+              <div class="form-group">
+                <label class="form-label" for="bkashMobile">bKash Mobile Account Number *</label>
+                <input type="text" id="bkashMobile" class="form-control" placeholder="01712345678" maxlength="11" required>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="bkashOtp">Simulated OTP Code</label>
+                  <input type="text" id="bkashOtp" class="form-control" placeholder="123456" maxlength="6" value="849201">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="bkashPin">bKash PIN *</label>
+                  <input type="password" id="bkashPin" class="form-control" placeholder="•••••" maxlength="5" required>
+                </div>
+              </div>
+
+              <div class="gateway-footer">
+                <button type="button" class="btn btn-outline backToStep1BtnGlobal"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <button type="submit" class="btn btn-bkash glow-btn">
+                  <i class="fa-solid fa-bolt"></i> Pay <span class="pay-amount-label">৳1,000</span> with bKash
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 2: Nagad Checkout -->
+        <div class="payment-tab-content hidden" id="tabContentNagad">
+          <div class="mfs-checkout-card">
+            <div class="mfs-header-banner mfs-header-nagad">
+              <div>
+                <i class="fa-solid fa-wallet"></i>
+                <span>Nagad Digital Payment</span>
+              </div>
+              <small>Nagad Merchant</small>
+            </div>
+            <p class="mfs-instruction-note">
+              Complete your donation using Nagad Mobile Wallet. Instant 256-bit encrypted validation.
+            </p>
+
+            <form id="nagadPaymentForm">
+              <div class="form-group">
+                <label class="form-label" for="nagadMobile">Nagad Mobile Account Number *</label>
+                <input type="text" id="nagadMobile" class="form-control" placeholder="01812345678" maxlength="11" required>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="nagadOtp">Simulated Verification Code</label>
+                  <input type="text" id="nagadOtp" class="form-control" placeholder="654321" maxlength="6" value="739104">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="nagadPin">Nagad PIN *</label>
+                  <input type="password" id="nagadPin" class="form-control" placeholder="••••" maxlength="4" required>
+                </div>
+              </div>
+
+              <div class="gateway-footer">
+                <button type="button" class="btn btn-outline backToStep1BtnGlobal"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <button type="submit" class="btn btn-nagad glow-btn">
+                  <i class="fa-solid fa-mobile"></i> Pay <span class="pay-amount-label">৳1,000</span> with Nagad
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 3: DBBL Rocket Checkout -->
+        <div class="payment-tab-content hidden" id="tabContentRocket">
+          <div class="mfs-checkout-card">
+            <div class="mfs-header-banner mfs-header-rocket">
+              <div>
+                <i class="fa-solid fa-rocket"></i>
+                <span>DBBL Rocket Wallet</span>
+              </div>
+              <small>Dutch-Bangla Bank</small>
+            </div>
+            <p class="mfs-instruction-note">
+              Enter your 12-digit DBBL Rocket account number (11-digit mobile number + 1 check digit).
+            </p>
+
+            <form id="rocketPaymentForm">
+              <div class="form-group">
+                <label class="form-label" for="rocketMobile">12-Digit Rocket Account Number *</label>
+                <input type="text" id="rocketMobile" class="form-control" placeholder="019123456789" maxlength="12" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="rocketPin">Rocket Account PIN *</label>
+                <input type="password" id="rocketPin" class="form-control" placeholder="••••" maxlength="4" required>
+              </div>
+
+              <div class="gateway-footer">
+                <button type="button" class="btn btn-outline backToStep1BtnGlobal"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <button type="submit" class="btn btn-rocket glow-btn">
+                  <i class="fa-solid fa-rocket"></i> Pay <span class="pay-amount-label">৳1,000</span> with Rocket
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 4: Visa / Mastercard / DBBL Nexus Cards -->
+        <div class="payment-tab-content hidden" id="tabContentCard">
+          <form id="cardPaymentForm">
+            <div style="background: var(--bg-glass); padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 16px; font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between;">
+              <span><i class="fa-solid fa-shield-halved text-emerald"></i> SSLCommerz / Shurjopay Secured Gateway</span>
+              <span>Visa, Mastercard, AMEX, DBBL Nexus</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cardNumber">Card Number</label>
+              <div class="input-with-icon">
+                <input type="text" id="cardNumber" class="form-control" placeholder="4532 0123 4567 8910" maxlength="19" required>
+                <i class="fa-brands fa-cc-visa card-type-icon" id="cardBrandIcon"></i>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="cardExpiry">Expiration Date</label>
+                <input type="text" id="cardExpiry" class="form-control" placeholder="MM/YY" maxlength="5" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cardCvv">CVV / CVC Code</label>
+                <input type="password" id="cardCvv" class="form-control" placeholder="123" maxlength="4" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cardHolder">Cardholder Name</label>
+              <input type="text" id="cardHolder" class="form-control" placeholder="Tanvir Ahmed" required>
+            </div>
+            
+            <div class="gateway-footer">
+              <button type="button" class="btn btn-outline" id="backToStep1Btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+              <button type="submit" class="btn btn-ssl glow-btn" id="payWithCardBtn">
+                <i class="fa-solid fa-shield-heart"></i> Pay <span class="pay-amount-label">৳1,000</span> via Card
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 5: BD Internet Banking (iBanking) -->
+        <div class="payment-tab-content hidden" id="tabContentNetbanking">
+          <form id="netbankingForm">
+            <div class="form-group">
+              <label class="form-label" for="bankSelect">Select Bangladeshi Internet Banking / App Portal</label>
+              <select id="bankSelect" class="form-control select-control" required>
+                <option value="">-- Select Bank / App Portal --</option>
+                <option value="CellFin (Islami Bank)">CellFin — Islami Bank Bangladesh</option>
+                <option value="Citytouch (The City Bank)">Citytouch — The City Bank</option>
+                <option value="EBL SKYBANKING">EBL SKYBANKING — Eastern Bank</option>
+                <option value="Astha (BRAC Bank)">BRAC Bank Astha App</option>
+                <option value="NexusPay (DBBL)">NexusPay — Dutch-Bangla Bank</option>
+                <option value="Bank Asia iBanking">Bank Asia Smart App</option>
+                <option value="Sonali Bank e-Sheba">Sonali Bank e-Sheba</option>
+                <option value="MTBL SmartBanking">Mutual Trust Bank MTBL Smart</option>
+              </select>
+            </div>
+            <div class="gateway-footer">
+              <button type="button" class="btn btn-outline backToStep1BtnGlobal"><i class="fa-solid fa-arrow-left"></i> Back</button>
+              <button type="submit" class="btn btn-emerald glow-btn">
+                <i class="fa-solid fa-building-columns"></i> Proceed to BD iBanking Portal
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- STEP 3: PROCESSING & SUCCESS CONFIRMATION -->
+      <div class="wizard-step-content hidden text-center" id="wizardStep3">
+        
+        <!-- Processing State -->
+        <div id="processingState" class="processing-state">
+          <div class="spinner-ring"></div>
+          <h3 class="processing-title">Encrypting & Processing Gateway Transaction...</h3>
+          <p class="processing-subtitle">Communicating with payment network. Please do not refresh.</p>
+        </div>
+
+        <!-- Success State -->
+        <div id="successState" class="success-state hidden">
+          <div class="success-icon-wrapper">
+            <i class="fa-solid fa-circle-check success-check-icon"></i>
+          </div>
+          <h2 class="modal-title text-emerald">Donation Received Successfully!</h2>
+          <p class="modal-subtitle">Thank you for your generosity. A tax receipt has been generated below.</p>
+
+          <div class="receipt-summary-box">
+            <div class="summary-row">
+              <span>Transaction ID:</span>
+              <strong id="receiptTxnId">TXN-00000000</strong>
+            </div>
+            <div class="summary-row">
+              <span>Donor:</span>
+              <strong id="receiptDonorName">Jane Doe</strong>
+            </div>
+            <div class="summary-row">
+              <span>Cause:</span>
+              <strong id="receiptCause">Education & Youth</strong>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Amount Paid:</span>
+              <strong id="receiptAmount" class="text-emerald">$25.00</strong>
+            </div>
+          </div>
+
+          <div class="modal-footer flex-center-gap">
+            <button class="btn btn-primary glow-btn" id="openFullReceiptBtn">
+              <i class="fa-solid fa-receipt"></i> View Official Receipt
+            </button>
+            <button class="btn btn-outline" id="closeWizardFinishedBtn">
+              Done
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: PRINTABLE OFFICIAL RECEIPT VIEW   -->
+  <!-- ========================================== -->
+  <div class="modal-overlay hidden" id="receiptModal">
+    <div class="modal-card receipt-modal-card">
+      <button class="modal-close-btn" id="closeReceiptModal">&times;</button>
+      
+      <div class="receipt-paper" id="printableReceipt">
+        <div class="receipt-header">
+          <div class="receipt-logo">
+            <i class="fa-solid fa-hands-holding-child"></i>
+            <div>
+              <h2>Chonkhula Etimkhana</h2>
+              <span>Orphan Care & Welfare Trust (Reg: BD-ETM-7842)</span>
+            </div>
+          </div>
+          <div class="receipt-meta">
+            <span class="badge badge-emerald"><i class="fa-solid fa-shield-check"></i> OFFICIAL RECEIPT</span>
+            <div class="meta-item">Date: <strong id="recDate">August 13, 2026</strong></div>
+            <div class="meta-item">Receipt #: <strong id="recNumber">REC-2026-9981</strong></div>
+          </div>
+        </div>
+
+        <hr class="receipt-divider">
+
+        <div class="receipt-body">
+          <div class="receipt-grid">
+            <div>
+              <span class="receipt-label">DONOR DETAILS</span>
+              <h4 id="recDonorName">Tanvir Ahmed</h4>
+              <p id="recDonorEmail">tanvir@example.com</p>
+            </div>
+            <div>
+              <span class="receipt-label">PAYMENT METHOD</span>
+              <h4 id="recPaymentGateway">bKash (Verified BD Channel)</h4>
+              <p id="recTxnHash">Txn Hash: TXN-84729103</p>
+            </div>
+          </div>
+
+          <div class="receipt-table-wrapper">
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Donation Type</th>
+                  <th class="text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Charitable Contribution to Chonkhula Etimkhana Orphan Care</td>
+                  <td id="recCategory">Orphan Meal Fund</td>
+                  <td class="text-right"><strong id="recAmount">৳2,500</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="receipt-totals">
+            <div class="total-row">
+              <span>Subtotal:</span>
+              <span id="recSubtotal">৳2,500</span>
+            </div>
+            <div class="total-row">
+              <span>Processing Fee (Waived):</span>
+              <span>৳0</span>
+            </div>
+            <div class="total-row total-grand">
+              <span>Total Tax-Deductible Gift:</span>
+              <strong id="recGrandTotal">৳2,500</strong>
+            </div>
+          </div>
+
+          <div class="receipt-footer-note">
+            <p><i class="fa-solid fa-quote-left"></i> <span id="recNote">Official Sadaqah & Zakat receipt issued by Chonkhula Etimkhana. May Allah reward your generosity.</span></p>
+          </div>
+        </div>
+
+        <div class="receipt-barcode-row">
+          <div class="barcode-sim">||||| | |||| |||||| || | |||||| |||||| |</div>
+          <span>Verification Code: BD-ETM-2026-VALIDATED</span>
+        </div>
+      </div>
+
+      <div class="receipt-actions">
+        <button class="btn btn-primary" id="printReceiptBtn">
+          <i class="fa-solid fa-print"></i> Print Receipt
+        </button>
+        <button class="btn btn-outline" id="closeReceiptBtn2">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
